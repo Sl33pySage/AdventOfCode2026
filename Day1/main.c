@@ -73,19 +73,37 @@ In this list, the three most common IDs are 76, 57, and 43. Surely, these are
 the IDs for the gizmos, contraptions, and apparatuses! (Multiplying these IDs
 together gives 186276.)
 
+int Ids[21] = {57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43,
+                 76, 43, 78, 57, 45, 57, 76, 43, 43, 76};
+int mostCommonIds[3] = {76, 57, 43};
+
 Analyze your list of IDs. What do you get if you multiply together the three IDs
 which appear most often?*/
 
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-int main() {
-  int Ids[21] = {57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43,
-                 76, 43, 78, 57, 45, 57, 76, 43, 43, 76};
-  int mostCommonIds[3] = {76, 57, 43};
-  int total;
-  for (int i = 0; i <= 2; i++) {
-    total *= mostCommonIds[i];
-  }
 
-  printf("Most Common Ids: %d\n", total);
+int main(int argc, char *argv[]) {
+  int total;
+  int count = 0;
+
+  FILE *file = fopen("input.txt", "r");
+  if (!file) {
+    perror("Error opening file!");
+    return 1;
+  }
+  // Buffer to hold one line at a time (256 character max)
+  char line[256];
+
+  // Read line by line until fgets returns NULL (End of File)
+  while (fgets(line, sizeof(line), file) != NULL) {
+    printf("%s", line);
+    for (int i = 0; i < sizeof(line); i++) {
+      // TODO: find a way to sort the numbers in input
+    }
+    printf("count: %d\n", count);
+  }
+  fclose(file);
+  return 0;
 }
