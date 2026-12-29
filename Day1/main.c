@@ -87,7 +87,7 @@ which appear most often?*/
 int compare_ints(const void *a, const void *b) {
   int arg1 = *(const int *)a;
   int arg2 = *(const int *)b;
-  return (arg1 > arg2) - (arg1 < arg2); // Sage against integer overflows
+  return (arg1 > arg2) - (arg1 < arg2); // Safe against integer overflows
 }
 
 int main(int argc, char *argv[]) {
