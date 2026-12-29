@@ -84,6 +84,7 @@ which appear most often?*/
 #include <stdio.h>
 #include <stdlib.h>
 
+// Helper function required by qsort to sort integers ascending
 int compare_ints(const void *a, const void *b) {
   int arg1 = *(const int *)a;
   int arg2 = *(const int *)b;
@@ -91,7 +92,6 @@ int compare_ints(const void *a, const void *b) {
 }
 
 int main(int argc, char *argv[]) {
-  int total;
   int count = 0;
 
   FILE *file = fopen("input.txt", "r");
@@ -99,17 +99,78 @@ int main(int argc, char *argv[]) {
     perror("Error opening file!");
     return 1;
   }
+
+  int nums[5000];
+  int n = 0;
+
+  // 1. Read all numbers from input.txt
+  while (n < 5000 && fscanf(file, "%d", &nums[n]) == 1) {
+    n++;
+  }
+
+  if (n == 0) {
+    printf("No numbers found.\n");
+    return 0;
+  }
+
+  // 2. Sort the array identical numbers are next to each other
+  qsort(nums, n, sizeof(int), compare_ints);
+
+  // 3. Track the top numbers and their frequencies
+  int top_num[3] = {0, 0, 0};
+  int top_cnt[3] = {0, 0, 0};
+
+  int j = 0;
+  while (j < n) {
+    int current_val = nums[j];
+    int count = 0;
+
+    // Count how many times current_val repeats consecutively
+    while (j < n && nums[j] == current_val) {
+      count++;
+      j++;
+    }
+
+    // Insert into the top 3 leaderboard if count is high enough
+    if (count > top_cnt[0]) {
+      top_cnt[2] = top_cnt[1];
+      top_num[2] = top_num[1];
+      top_cnt[1] = top_cnt[0];
+      top_num[1] = top_num[0];
+      top_cnt[0] = count;
+      top_num[0] = current_val;
+    } else if (count > top_cnt[1]) {
+      top_cnt[2] = top_cnt[1];
+      top_num[2] = top_num[1];
+      top_cnt[1] = count;
+      top_num[1] = current_val;
+    } else if (count > top_cnt[2]) {
+      top_cnt[2] = count;
+      top_num[2] = current_val;
+    }
+  }
+
+  // 4. Print results
+  printf("Top 3 most common numbers:\n");
+
+  for (int s = 0; s < 3 && top_cnt[s] > 0; s++) {
+    printf("%d. Number %d (appeared %d times)\n", s + 1, top_num[s],
+           top_cnt[s]);
+    printf("top_num: %d\n", top_num[s]);
+  }
+
+  printf("total: %d\n", top_num[0] * top_num[1] * top_num[2]);
   // Buffer to hold one line at a time (256 character max)
-  char line[256];
+  // char line[256];
 
   // Read line by line until fgets returns NULL (End of File)
-  while (fgets(line, sizeof(line), file) != NULL) {
-    printf("%s", line);
-    for (int i = 0; i < sizeof(line); i++) {
-      // TODO: find a way to sort the numbers in input
-    }
-    printf("count: %d\n", count);
-  }
+  // while (fgets(line, sizeof(line), file) != NULL) {
+  //  printf("%s", line);
+  //  for (int i = 0; i < sizeof(line); i++) {
+  // TODO: find a way to sort the numbers in input
+  // }
+  // printf("count: %d\n", count);
+  //}
   fclose(file);
   return 0;
 }
