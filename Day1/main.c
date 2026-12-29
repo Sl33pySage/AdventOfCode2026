@@ -84,6 +84,12 @@ which appear most often?*/
 #include <stdio.h>
 #include <stdlib.h>
 
+int compare_ints(const void *a, const void *b) {
+  int arg1 = *(const int *)a;
+  int arg2 = *(const int *)b;
+  return (arg1 > arg2) - (arg1 < arg2); // Sage against integer overflows
+}
+
 int main(int argc, char *argv[]) {
   int total;
   int count = 0;
