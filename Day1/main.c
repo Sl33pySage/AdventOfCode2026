@@ -80,6 +80,7 @@ int mostCommonIds[3] = {76, 57, 43};
 Analyze your list of IDs. What do you get if you multiply together the three IDs
 which appear most often?*/
 
+#include <limits.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -119,6 +120,10 @@ int main(int argc, char *argv[]) {
   // 3. Track the top numbers and their frequencies
   int top_num[3] = {0, 0, 0};
   int top_cnt[3] = {0, 0, 0};
+
+  // 3.5.  Track the bottom numbers and their frequencies
+  int bot_num[3] = {INT_MAX, INT_MAX, INT_MAX};
+  int bot_cnt[3] = {INT_MAX, INT_MAX, INT_MAX};
 
   int j = 0;
   while (j < n) {
@@ -160,17 +165,6 @@ int main(int argc, char *argv[]) {
   }
 
   printf("total: %d\n", top_num[0] * top_num[1] * top_num[2]);
-  // Buffer to hold one line at a time (256 character max)
-  // char line[256];
-
-  // Read line by line until fgets returns NULL (End of File)
-  // while (fgets(line, sizeof(line), file) != NULL) {
-  //  printf("%s", line);
-  //  for (int i = 0; i < sizeof(line); i++) {
-  // TODO: find a way to sort the numbers in input
-  // }
-  // printf("count: %d\n", count);
-  //}
   fclose(file);
   return 0;
 }
