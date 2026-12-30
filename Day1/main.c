@@ -153,10 +153,28 @@ int main(int argc, char *argv[]) {
       top_cnt[2] = count;
       top_num[2] = current_val;
     }
+    // Insert into the 3 least common numbers if count is low enough
+    if (count < bot_cnt[0]) {
+      bot_cnt[2] = bot_num[1];
+      bot_num[2] = bot_num[1];
+      bot_cnt[1] = bot_cnt[0];
+      bot_num[1] = bot_num[0];
+      bot_cnt[0] = count;
+      bot_num[0] = current_val;
+    } else if (count < bot_cnt[1]) {
+      bot_cnt[2] = bot_cnt[1];
+      bot_num[2] = bot_num[1];
+      bot_cnt[1] = count;
+      bot_num[1] = current_val;
+    } else if (count < bot_cnt[2]) {
+      bot_cnt[2] = count;
+      bot_num[2] = current_val;
+    }
   }
 
   // 4. Print results
   printf("Top 3 most common numbers:\n");
+  printf("3 least common numbers:\n");
 
   for (int s = 0; s < 3 && top_cnt[s] > 0; s++) {
     printf("%d. Number %d (appeared %d times)\n", s + 1, top_num[s],
@@ -164,7 +182,15 @@ int main(int argc, char *argv[]) {
     printf("top_num: %d\n", top_num[s]);
   }
 
-  printf("total: %d\n", top_num[0] * top_num[1] * top_num[2]);
+  printf("top total: %d\n", top_num[0] * top_num[1] * top_num[2]);
+
+  for (int d = 0; d < 3 && bot_cnt[d] > 0; d++) {
+    printf("%d. Number %d {appeared %d times\n", d + 1, bot_num[d], bot_cnt[d]);
+    printf("bot_num: %d\n", bot_num[d]);
+  }
+
+  printf("bot total: %d\n", bot_num[0] * bot_num[1] * bot_num[2]);
+
   fclose(file);
   return 0;
 }
