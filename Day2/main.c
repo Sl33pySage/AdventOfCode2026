@@ -64,7 +64,6 @@ what distance would the program cause the robot to travel?
 #include <limits.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
 
 int main(int argc, char *argv[]) {
   // 1. TODO: Open the input text file stream with (FILE *) When you open
