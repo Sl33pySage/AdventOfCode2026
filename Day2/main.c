@@ -66,6 +66,12 @@ what distance would the program cause the robot to travel?
 #include <stdio.h>
 
 int main(int argc, char *argv[]) {
+  // Check if user provided the instructions
+  if (argc < 2) {
+    printf("Usage: %s <instructions>\n", argv[0]);
+    return 1;
+  }
+
   // 1. TODO: Open the input text file stream with (FILE *) When you open
   // input.txt, C gives you a file pointer (FILE *). Think of this pointer as a
   // BOOKMARK that tracks where you currently are in the file.
@@ -78,6 +84,7 @@ int main(int argc, char *argv[]) {
     perror("Error opening file!");
     return 1;
   }
+  const char *instructions = argv[1];
 
   // 2. TODO: Use a reusable "Scratchpad" (The Buffer). Instead of loading the
   // entire file into memory at once, you create a single fixed-size character
@@ -86,8 +93,9 @@ int main(int argc, char *argv[]) {
   //  scratchpad, overwriting whatever was there from the previous line.
   // b. This keeps memory usage tiny and constant, whether your Advent of Code
   // file has 10 lines or 100,000 lines.
-  //
-  //
+  char buffer[256];
+  int iterator = 0;
+
   // 3. TODO: Moving the Bookmark (fgets) When you call a line-reading function
   // like fgets(), it reads characters starting at the bookmark and stops as
   // soon as one of the three things happens:
@@ -97,12 +105,17 @@ int main(int argc, char *argv[]) {
   // invisible marker C uses to know where the string ends. c. It hits the End
   // of File (EOF): There is nothing left to read, so it returns NULL, telling
   // your loop to stop.
-  //
+  while (iterator < 500 && fgets(buffer, sizeof(buffer), file)) {
+    iterator++;
+    printf("%s", buffer);
+  }
+  printf("Your instructions: %s\n", instructions);
   //
   // 4. TODO: Processing and Closing: Inside your loop, you do whatever work you
   // need with the current line in the scratchpad (like extracting numbers or
   // printing it) before the next loop iteration overwrites it. Once the loop
   // finishes, closing the file tells the operating system to release the file
   // lock and free up resources.
-  //
+  fclose(file);
+  return 0;
 }
