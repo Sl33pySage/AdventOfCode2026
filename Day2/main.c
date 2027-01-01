@@ -85,6 +85,7 @@ int main(int argc, char *argv[]) {
     return 1;
   }
   const char *instructions = argv[1];
+  printf("Your instructions: %s\n", instructions);
 
   // 2. TODO: Use a reusable "Scratchpad" (The Buffer). Instead of loading the
   // entire file into memory at once, you create a single fixed-size character
@@ -109,7 +110,6 @@ int main(int argc, char *argv[]) {
     iterator++;
     printf("%s", buffer);
   }
-  printf("Your instructions: %s\n", instructions);
   //
   // 4. TODO: Processing and Closing: Inside your loop, you do whatever work you
   // need with the current line in the scratchpad (like extracting numbers or
